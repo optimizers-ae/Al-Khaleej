@@ -1,6 +1,13 @@
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { Check, ArrowRight, RotateCcw, Sparkles, ExternalLink, Package } from "lucide-react";
 
+// Brand Logos
+import logoUbik from "../assets/brands/ubik.png";
+import logoPureCure from "../assets/brands/purecure.png";
+import logoVoxDei from "../assets/brands/voxdei.png";
+
+// Product Images
 import imgOvaPure from "../assets/products/ova_pure.png";
 import imgPregnaPure from "../assets/products/pregna_pure.png";
 import imgPureBiotin from "../assets/products/pure_biotin.png";
@@ -34,14 +41,14 @@ import imgTricholys from "../assets/products/tricholys_ubik.png";
 const FadeIn = ({ children, delay = 0, direction = "up", className = "" }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-10%" });
-  const yOffset = direction === "up" ? 40 : direction === "down" ? -40 : 0;
-  const xOffset = direction === "left" ? 40 : direction === "right" ? -40 : 0;
+  const yOffset = direction === "up" ? 30 : direction === "down" ? -30 : 0;
+  const xOffset = direction === "left" ? 30 : direction === "right" ? -30 : 0;
   return (
     <motion.div
       ref={ref}
       initial={{ opacity: 0, y: yOffset, x: xOffset }}
       animate={isInView ? { opacity: 1, y: 0, x: 0 } : { opacity: 0, y: yOffset, x: xOffset }}
-      transition={{ duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={className}
     >
       {children}
@@ -50,11 +57,39 @@ const FadeIn = ({ children, delay = 0, direction = "up", className = "" }) => {
 };
 
 const Eyebrow = ({ text }) => (
-  <div className="flex items-center space-x-3 mb-6">
+  <div className="flex items-center justify-center space-x-3 mb-4">
     <div className="h-[2px] w-6 bg-medical-teal rounded-full" />
-    <span className="text-xs font-bold tracking-[0.15em] capitalize text-charcoal/70">{text}</span>
+    <span className="text-xs font-bold tracking-[0.18em] uppercase text-charcoal/70">{text}</span>
+    <div className="h-[2px] w-6 bg-medical-teal rounded-full" />
   </div>
 );
+
+const brands = [
+  {
+    id: "UBiK",
+    name: "UBiK",
+    subtitle: "Dermatological & Healthcare",
+    description: "Advanced skincare, sun protection, and restorative clinical formulations.",
+    logo: logoUbik,
+    color: "from-blue-500/10 to-teal-500/10",
+  },
+  {
+    id: "Pure Cure",
+    name: "Pure Cure",
+    subtitle: "Nutraceuticals & Wellness",
+    description: "Premium multivitamins, daily minerals, and targeted food supplements.",
+    logo: logoPureCure,
+    color: "from-amber-500/10 to-emerald-500/10",
+  },
+  {
+    id: "Vox Dei Labs",
+    name: "Vox Dei Labs",
+    subtitle: "Pharmaceutical & Clinical Range",
+    description: "Therapeutic supplements, bone strength, and clinical nutrition formulas.",
+    logo: logoVoxDei,
+    color: "from-blue-600/10 to-indigo-500/10",
+  },
+];
 
 const products = [
   // UBiK Dermatological & Healthcare Range
@@ -165,8 +200,6 @@ const products = [
   },
 
   // Pure Cure Range
-  // { name: "Ova Pure", img: imgOvaPure, category: "Pure Cure", desc: "Specialized female reproductive & hormonal wellness support", link: "https://puremed.ae/product/ova-pure/" },
-  // { name: "Pregna Pure", img: imgPregnaPure, category: "Pure Cure", desc: "Comprehensive maternal & prenatal nutritional formulation (30 tablets)", link: "https://puremed.ae/product/pure-cure-pregna-pure-tablets-30-tablets/" },
   { name: "Pure Biotin", img: imgPureBiotin, category: "Pure Cure", desc: "High-potency hair, skin & nail structural support (30 tablets)", link: "https://puremed.ae/product/pure-cure-pure-biotin-tablets-30-tablets/" },
   { name: "Pure D3 Drop", img: imgPureD3Drop, category: "Pure Cure", desc: "Essential Vitamin D3 liquid drops for rapid absorption (30 ml)", link: "https://puremed.ae/product/pure-cure-pure-d3-drops-30-ml/" },
   { name: "Pure Fert", img: imgPureFert, category: "Pure Cure", desc: "Advanced fertility & antioxidant support complex (60 tablets)", link: "https://puremed.ae/product/pure-cure-pure-fert-tablets-60-tablets/" },
@@ -175,6 +208,7 @@ const products = [
   { name: "Osteo Pure", img: imgOcalD3, category: "Pure Cure", desc: "Bone density & joint strengthening calcium formula (30 tablets)", link: "https://puremed.ae/product/pure-cure-osteo-pure-tablets-30-tablets/" },
   { name: "Multi Pure", img: imgPureBiotin, category: "Pure Cure", desc: "Complete daily multivitamin & vitality blend (30 tablets)", link: "https://puremed.ae/product/pure-cure-multi-pure-tablets-30-tablets/" },
   { name: "Pure B Syrup", img: imgPureD3Drop, category: "Pure Cure", desc: "Vitamin B-complex liquid tonic for energy & nerve health (200 ml)", link: "https://puremed.ae/product/pure-cure-pure-b-syrup-200-ml/" },
+
   // Vox Dei Labs Range
   { name: "Voxrol D3", img: imgVoxrolD3, category: "Vox Dei Labs", desc: "Vitamin D3 1000 IU for immune and bone health (30 tablets)", link: "https://puremed.ae/product/voxrol-d3-tablets-vitamin-d3-1000-iu-30-tablets/" },
   { name: "Vox C", img: imgVoxC, category: "Vox Dei Labs", desc: "Chewable Vitamin C + Zinc + Vitamin D3 triple immune boost (30 tablets)", link: "https://puremed.ae/product/vox-c-chewable-tablets-vitamin-c-zinc-vitamin-d3-30-tablets/" },
@@ -185,78 +219,214 @@ const products = [
 ];
 
 const Products = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  
-  const categories = ["All", ...new Set(products.map(p => p.category))];
-  
-  const filteredProducts = activeCategory === "All" 
-    ? products 
-    : products.filter(p => p.category === activeCategory);
+  const [selectedBrand, setSelectedBrand] = useState(null);
+  const productsSectionRef = useRef(null);
+
+  const handleBrandClick = (brandId) => {
+    if (selectedBrand === brandId) {
+      // Clicking the already active brand deselects it
+      setSelectedBrand(null);
+    } else {
+      setSelectedBrand(brandId);
+      // Smooth scroll to products section
+      setTimeout(() => {
+        if (productsSectionRef.current) {
+          const yOffset = -100;
+          const y = productsSectionRef.current.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }, 100);
+    }
+  };
+
+  const filteredProducts = selectedBrand
+    ? products.filter((p) => p.category === selectedBrand)
+    : [];
+
+  const activeBrandObj = brands.find((b) => b.id === selectedBrand);
 
   return (
-    <main className="w-full bg-white overflow-x-hidden pt-32 pb-20">
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 text-center mb-16">
+    <main className="w-full bg-white overflow-x-hidden pt-32 pb-24">
+      {/* Header Section */}
+      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 text-center mb-12">
         <FadeIn>
           <Eyebrow text="Our Offerings" />
-          <h1 className="text-4xl lg:text-6xl mb-6 leading-tight max-w-3xl mx-auto">
-            Premium Healthcare Products
+          <h1 className="text-4xl lg:text-6xl mb-5 leading-tight max-w-3xl mx-auto">
+            Healthcare & Wellness Brands
           </h1>
-          <p className="text-charcoal/60 text-lg max-w-2xl mx-auto font-light">
-            Discover our comprehensive range of high-quality pharmaceuticals, supplements, and healthcare essentials designed for a better life.
+          <p className="text-charcoal/60 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+            We partner with leading pharmaceutical and wellness innovators. Select a brand below to explore their specialized product catalogue.
           </p>
         </FadeIn>
-        
-        <FadeIn delay={0.2} className="flex flex-wrap justify-center gap-3 mt-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-medical-blue text-white shadow-md"
-                  : "bg-white text-charcoal/70 border border-gray-200 hover:border-medical-teal hover:text-medical-teal"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+
+        {/* Brand Logos Grid */}
+        <FadeIn delay={0.15} className="mt-12 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {brands.map((brand) => {
+              const isSelected = selectedBrand === brand.id;
+              const count = products.filter((p) => p.category === brand.id).length;
+
+              return (
+                <button
+                  key={brand.id}
+                  onClick={() => handleBrandClick(brand.id)}
+                  type="button"
+                  className={`group relative text-left rounded-3xl p-6 lg:p-7 transition-all duration-300 flex flex-col items-center cursor-pointer border ${
+                    isSelected
+                      ? "bg-white border-medical-teal shadow-[0_16px_40px_rgba(26,117,150,0.18)] ring-4 ring-medical-teal/20 -translate-y-1.5"
+                      : "bg-off-white/60 border-gray-200/90 hover:bg-white hover:border-medical-teal/60 hover:shadow-[0_12px_30px_rgb(0,0,0,0.06)] hover:-translate-y-1"
+                  }`}
+                >
+                  {/* Active Indicator Badge */}
+                  {isSelected && (
+                    <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-medical-teal text-white text-xs font-semibold shadow-sm">
+                      <Check className="w-3.5 h-3.5" />
+                      Active
+                    </span>
+                  )}
+
+                  {/* Brand Logo Container */}
+                  <div className="w-full h-32 bg-white rounded-2xl flex items-center justify-center p-5 mb-5 shadow-[0_2px_10px_rgb(0,0,0,0.02)] border border-gray-100 group-hover:border-medical-teal/30 transition-colors">
+                    <img
+                      src={brand.logo}
+                      alt={`${brand.name} logo`}
+                      className={`max-h-24 max-w-[85%] object-contain transition-transform duration-300 ${
+                        isSelected ? "scale-105" : "group-hover:scale-105"
+                      }`}
+                    />
+                  </div>
+
+                  {/* Brand Information */}
+                  <h3 className="text-2xl font-bold text-charcoal mb-1 text-center group-hover:text-medical-teal transition-colors">
+                    {brand.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-medical-teal tracking-wide uppercase mb-2 text-center">
+                    {brand.subtitle}
+                  </p>
+                  <p className="text-xs text-charcoal/65 text-center leading-relaxed font-light mb-5 line-clamp-2">
+                    {brand.description}
+                  </p>
+
+                  {/* Action Bar */}
+                  <div className="mt-auto w-full pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span className="text-xs font-medium px-3 py-1 bg-gray-100 rounded-full text-charcoal/70">
+                      {count} Products
+                    </span>
+                    <span
+                      className={`text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                        isSelected
+                          ? "text-medical-teal"
+                          : "text-charcoal/60 group-hover:text-medical-teal"
+                      }`}
+                    >
+                      {isSelected ? "Viewing" : "Explore"}
+                      <ArrowRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? "rotate-90" : "group-hover:translate-x-1"}`} />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </FadeIn>
       </section>
 
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {filteredProducts.map((prod, i) => (
-            <FadeIn key={`${prod.name}-${activeCategory}`} delay={0.05 * (i % 4)} className="group">
-              <a
-                href={prod.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-[0_4px_20px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)] transition-all flex flex-col items-center h-full block cursor-pointer"
-              >
-                <div className="h-48 w-full bg-off-white rounded-xl mb-6 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={prod.img}
-                    className="h-36 object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500"
-                    alt={prod.name}
-                  />
+      {/* Products Display Section */}
+      <section ref={productsSectionRef} className="max-w-[1440px] mx-auto px-4 lg:px-12 pt-4">
+        <AnimatePresence mode="wait">
+          {selectedBrand && (
+            /* Selected Brand Products View */
+            <motion.div
+              key={selectedBrand}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="w-full"
+            >
+              {/* Active Brand Bar */}
+              <div className="mb-10 p-6 rounded-2xl bg-off-white border border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-4 text-center sm:text-left">
+                  <div className="w-14 h-14 bg-white rounded-xl p-2 border border-gray-200 flex items-center justify-center shrink-0">
+                    <img
+                      src={activeBrandObj?.logo}
+                      alt={selectedBrand}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 justify-center sm:justify-start">
+                      <span className="text-xs uppercase tracking-wider text-medical-teal font-bold">
+                        Filtered By Brand
+                      </span>
+                      <span className="text-gray-300">•</span>
+                      <span className="text-xs text-charcoal/60">
+                        {filteredProducts.length} {filteredProducts.length === 1 ? "Product" : "Products"}
+                      </span>
+                    </div>
+                    <h2 className="text-2xl lg:text-3xl font-bold text-charcoal">
+                      {selectedBrand} Range
+                    </h2>
+                  </div>
                 </div>
-                <h4 className="text-xl font-bold text-center w-full text-charcoal mb-1.5 group-hover:text-medical-teal transition-colors">
-                  {prod.name}
-                </h4>
-                {prod.desc && (
-                  <p className="text-xs text-charcoal/60 text-center mb-4 font-light leading-relaxed line-clamp-2">
-                    {prod.desc}
-                  </p>
-                )}
-                <div className="mt-auto flex items-center gap-2">
-                  <span className="px-3.5 py-1 bg-medical-teal/10 text-medical-teal text-xs font-semibold rounded-full uppercase tracking-wider">
-                    {prod.category}
-                  </span>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => setSelectedBrand(null)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-gray-200 text-charcoal/70 hover:text-medical-teal hover:border-medical-teal transition-all cursor-pointer shadow-sm"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Clear Filter
+                  </button>
                 </div>
-              </a>
-            </FadeIn>
-          ))}
-        </div>
+              </div>
+
+              {/* Product Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {filteredProducts.map((prod, i) => (
+                  <motion.div
+                    key={`${prod.name}-${selectedBrand}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.04 * (i % 8) }}
+                    className="group"
+                  >
+                    <a
+                      href={prod.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-[0_4px_20px_rgb(0,0,0,0.04)] hover:shadow-[0_14px_40px_rgba(26,117,150,0.12)] hover:border-medical-teal/40 transition-all flex flex-col items-center h-full block cursor-pointer"
+                    >
+                      <div className="h-48 w-full bg-off-white rounded-xl mb-6 flex items-center justify-center overflow-hidden p-4">
+                        <img
+                          src={prod.img}
+                          className="h-36 object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500"
+                          alt={prod.name}
+                        />
+                      </div>
+                      <h4 className="text-xl font-bold text-center w-full text-charcoal mb-2 group-hover:text-medical-teal transition-colors">
+                        {prod.name}
+                      </h4>
+                      {prod.desc && (
+                        <p className="text-xs text-charcoal/60 text-center mb-5 font-light leading-relaxed line-clamp-2">
+                          {prod.desc}
+                        </p>
+                      )}
+                      <div className="mt-auto w-full pt-4 border-t border-gray-50 flex items-center justify-between">
+                        <span className="px-3 py-1 bg-medical-teal/10 text-medical-teal text-[11px] font-semibold rounded-full uppercase tracking-wider">
+                          {prod.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-charcoal/50 group-hover:text-medical-teal transition-colors font-medium">
+                          Details
+                          <ExternalLink className="w-3 h-3" />
+                        </span>
+                      </div>
+                    </a>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
     </main>
   );
