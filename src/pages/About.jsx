@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Target, Eye, ShieldCheck, HeartPulse } from "lucide-react";
+import { Target, Eye, ShieldCheck, HeartPulse, Sparkles, ExternalLink, ArrowRight } from "lucide-react";
 import aboutBannerImg from "../assets/images/new_about_banner.jpg";
 import pharmacyAboutImg from "../assets/images/pharmacy_about_us.jpg";
 
@@ -161,6 +161,49 @@ const About = () => {
         </div>
       </section>
 
+      {/* PureMed CTA Section */}
+      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 pb-16">
+        <FadeIn>
+          <div className="relative rounded-[36px] overflow-hidden bg-gradient-to-r from-medical-blue via-medical-teal to-[#12d287] p-10 md:p-16 text-white shadow-2xl">
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/10 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur text-white text-xs font-semibold mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+                <span>Our Digital Healthcare Store</span>
+              </div>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-5 text-white leading-tight">
+                Experience Al Khaleej Healthcare Quality Online at PureMed.ae
+              </h2>
+              
+              <p className="text-white/95 text-base md:text-lg font-light leading-relaxed mb-8 max-w-2xl">
+                For over 26 years, we have supplied the UAE with genuine healthcare solutions. Discover the ease of shopping certified medications, daily wellness formulas, and clinical skincare delivered straight to your door.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://puremed.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-white text-medical-blue font-bold px-9 py-4 rounded-full text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <span>Visit puremed.ae Online Store</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="/products"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-7 py-4 rounded-full text-sm transition-all duration-300"
+                >
+                  <span>Explore Our Brands</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      </section>
     </main>
   );
 };

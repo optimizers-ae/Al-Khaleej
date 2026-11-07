@@ -17,34 +17,8 @@ const redIcon = new L.divIcon({
   popupAnchor: [0, -38],
 });
 import { motion, useInView } from "framer-motion";
-import {
-  MapPin,
-  Phone,
-  Store,
-  Play,
-  Pause,
-  ShieldCheck,
-  Pill,
-  Clock,
-  HeartHandshake,
-  ChevronLeft,
-  ChevronRight,
-  Navigation,
-} from "lucide-react";
+import { MapPin, Phone, Store, Play, Pause, ShieldCheck, Pill, Clock, HeartHandshake, Navigation, Zap, Truck, BadgeCheck, ExternalLink, Sparkles } from "lucide-react";
 import promoVideo from "../assets/video.mp4";
-import imgOvaPure from "../assets/products/ova_pure.png";
-import imgPregnaPure from "../assets/products/pregna_pure.png";
-import imgPureBiotin from "../assets/products/pure_biotin.png";
-import imgPureD3Drop from "../assets/products/pure_d3_drop.png";
-import imgPureFert from "../assets/products/pure_fert.png";
-import imgPureIron from "../assets/products/pure_iron.png";
-import imgPureOmegaD3 from "../assets/products/pure_omega_d3.png";
-import imgVoxrolD3 from "../assets/products/voxrol-d3.png";
-import imgVoxC from "../assets/products/voxrol-c.png";
-import imgOcalD3 from "../assets/products/ocal-d3.png";
-import imgVoxB from "../assets/products/vox-b.png";
-import imgUroCran from "../assets/products/uro_cran.png";
-import imgLactoVox from "../assets/products/lacto_vox.png";
 import logo from "../assets/logo.png";
 
 const FadeIn = ({ children, delay = 0, direction = "up", className = "" }) => {
@@ -80,28 +54,46 @@ const Eyebrow = ({ text }) => (
 
 const features = [
   {
+    icon: Zap,
+    badge: "Express Delivery",
+    title: "Ultra-Fast Delivery",
+    description:
+      "When health can't wait, enjoy rapid 25–45 minute delivery across Ajman and express doorstep delivery throughout the UAE via puremed.ae.",
+  },
+  {
     icon: ShieldCheck,
-    title: "Expert Guidance",
+    badge: "100% Genuine",
+    title: "MOH-Approved Genuine Medicines",
     description:
-      "Our certified pharmacists provide professional consultations and ensure you get the right medications.",
-  },
-  {
-    icon: Pill,
-    title: "Extensive Inventory",
-    description:
-      "We stock a comprehensive range of prescription medicines, OTC drugs, and healthcare supplements.",
-  },
-  {
-    icon: Clock,
-    title: "Always Accessible",
-    description:
-      "With multiple convenient locations across Ajman, your health needs are always covered.",
+      "Every medication, supplement, and skincare item is directly sourced from licensed pharmaceutical manufacturers with strict temperature-controlled storage.",
   },
   {
     icon: HeartHandshake,
-    title: "Patient-Centric Care",
+    badge: "Expert Care",
+    title: "Licensed Pharmacists on Call",
     description:
-      "We prioritize your well-being with personalized services and a commitment to exceptional care.",
+      "Get personalized dosage advice, prescription verification, and friendly health consultations directly from our qualified in-store and online pharmacists.",
+  },
+  {
+    icon: Pill,
+    badge: "Full Range",
+    title: "Comprehensive Health & Skincare",
+    description:
+      "From daily prescription treatments and pediatric formulas to exclusive clinical dermatology ranges including UBiK, Pure Cure, and Vox Dei.",
+  },
+  {
+    icon: Store,
+    badge: "Convenient",
+    title: "Convenient Neighborhood Branches",
+    description:
+      "Strategically located pharmacies across Ajman with 24/7 service at key branches, dedicated parking, and easy click-and-collect options.",
+  },
+  {
+    icon: BadgeCheck,
+    badge: "Trusted Value",
+    title: "Transparent & Affordable Pricing",
+    description:
+      "Honest pricing, regular wellness promotions, and a patient-first ethos that treats your family's health with the care and empathy it deserves.",
   },
 ];
 
@@ -203,32 +195,10 @@ const MapUpdater = ({ center }) => {
   return null;
 };
 
-const products = [
-  // { name: "Ova Pure", img: imgOvaPure },
-  // { name: "Pregna Pure", img: imgPregnaPure },
-  { name: "Pure Biotin", img: imgPureBiotin },
-  { name: "Pure D3 Drop", img: imgPureD3Drop },
-  { name: "Pure Fert", img: imgPureFert },
-  { name: "Pure Iron", img: imgPureIron },
-  { name: "Pure Omega D3", img: imgPureOmegaD3 },
-  { name: "Voxrol D3", img: imgVoxrolD3 },
-  { name: "Vox C", img: imgVoxC },
-  { name: "Ocal D3", img: imgOcalD3 },
-  { name: "Vox B", img: imgVoxB },
-  { name: "Uro Cran", img: imgUroCran },
-  { name: "Lacto Vox", img: imgLactoVox },
-];
-
 const RetailPharmacies = () => {
   const videoRef = useRef(null);
-  const sliderRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [activeLocation, setActiveLocation] = useState(0);
-
-  const nextSlide = () =>
-    sliderRef.current?.scrollBy({ left: 320, behavior: "smooth" });
-  const prevSlide = () =>
-    sliderRef.current?.scrollBy({ left: -320, behavior: "smooth" });
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -243,9 +213,9 @@ const RetailPharmacies = () => {
 
   return (
     <main className="w-full bg-white overflow-x-hidden pt-32 pb-20">
+      {/* Hero Section */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-12 text-center mb-16">
         <FadeIn>
-          {/* <Eyebrow text="Our Retail Locations" /> */}
           <h1 className="text-4xl lg:text-5xl mb-6 leading-tight max-w-4xl mx-auto text-charcoal font-bold">
             As the UAE's fastest-growing pharmacy chain, we don't just provide medicines
           </h1>
@@ -268,7 +238,7 @@ const RetailPharmacies = () => {
             <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <button
                 onClick={togglePlay}
-                className="bg-white/90 backdrop-blur text-medical-teal p-3 rounded-full shadow-lg hover:bg-white hover:scale-105 transition-all flex items-center justify-center"
+                className="bg-white/90 backdrop-blur text-medical-teal p-3 rounded-full shadow-lg hover:bg-white hover:scale-105 transition-all flex items-center justify-center cursor-pointer"
                 aria-label={isPlaying ? "Pause video" : "Play video"}
               >
                 {isPlaying ? (
@@ -282,6 +252,7 @@ const RetailPharmacies = () => {
         </FadeIn>
       </section>
 
+      {/* Pharmacy Branches Grid */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-12">
         <div className="flex overflow-x-auto snap-x snap-mandatory pb-8 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {pharmacies.map((pharmacy, i) => (
@@ -342,13 +313,17 @@ const RetailPharmacies = () => {
         </div>
       </section>
 
+      {/* Mid-Page Quick PureMed CTA */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-16">
         <FadeIn delay={0.2}>
           <div className="bg-gradient-to-r from-[#2b6ba1] to-[#12d287] rounded-[32px] p-8 md:p-12 text-center text-white shadow-xl relative overflow-hidden">
             <div className="absolute inset-0 bg-white/10 mix-blend-overlay"></div>
             <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/20 text-white text-xs font-semibold uppercase tracking-wider mb-4">
+                <Truck className="w-3.5 h-3.5" /> Fast Delivery Across UAE
+              </span>
               <h2 className="text-2xl md:text-4xl font-bold mb-4 text-white">
-                Shop Online From Home
+                Shop Online from Home on PureMed.ae
               </h2>
               <p className="text-white/90 text-lg max-w-2xl mx-auto mb-8 font-light">
                 Can't make it to one of our locations? Discover our complete
@@ -359,71 +334,14 @@ const RetailPharmacies = () => {
                 href="https://puremed.ae"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-white text-[#2b6ba1] font-semibold rounded-full py-4 px-10 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center gap-2 bg-white text-[#2b6ba1] font-semibold rounded-full py-4 px-10 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
               >
-                Visit puremed.ae
+                <span>Visit puremed.ae</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
         </FadeIn>
-      </section>
-
-      {/* OUR COLLECTION CAROUSEL */}
-      <section className="bg-off-white py-16 lg:py-24 mt-32 bg-gray-50 max-w-[1440px] mx-auto rounded-[40px]">
-        <div className="px-4 lg:px-12">
-          <div className="flex justify-between items-end mb-10">
-            <FadeIn>
-              <Eyebrow text="Our Offerings" />
-              <h2 className="text-4xl lg:text-5xl capitalize">
-                Our Collection
-              </h2>
-            </FadeIn>
-
-            <FadeIn className="flex space-x-3 hidden md:flex">
-              <button
-                onClick={prevSlide}
-                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white hover:border-transparent hover:shadow-md transition-all"
-              >
-                <ChevronLeft className="w-5 h-5 text-charcoal" />
-              </button>
-              <button
-                onClick={nextSlide}
-                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white hover:border-transparent hover:shadow-md transition-all bg-white shadow-sm"
-              >
-                <ChevronRight className="w-5 h-5 text-charcoal" />
-              </button>
-            </FadeIn>
-          </div>
-
-          <div className="relative -mx-4 px-4 lg:mx-0 lg:px-0">
-            <div
-              ref={sliderRef}
-              className="flex space-x-6 overflow-x-auto snap-x snap-mandatory pb-8 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {products.map((prod, i) => (
-                <div
-                  key={i}
-                  className="min-w-[260px] lg:min-w-[300px] snap-start bg-white rounded-2xl p-6 lg:p-8 border border-gray-100 shadow-[0_4px_20px_rgb(0,0,0,0.04)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)] transition-shadow flex flex-col items-center"
-                >
-                  <div className="h-48 w-full bg-gray-50/50 rounded-xl mb-6 flex items-center justify-center overflow-hidden">
-                    <img
-                      src={prod.img}
-                      className="h-36 object-contain mix-blend-multiply hover:scale-110 transition-transform duration-500"
-                      alt={prod.name}
-                      onError={(e) => (e.target.src = logo)}
-                    />
-                  </div>
-                  <h4 className="text-lg font-semibold text-center w-full text-charcoal truncate">
-                    {prod.name}
-                  </h4>
-                  <p className="text-xs text-medical-teal font-medium mt-2 capitalize tracking-wider">
-                    Premium
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* Map Section */}
@@ -439,7 +357,6 @@ const RetailPharmacies = () => {
           </div>
           
           <div className="w-full h-[650px] flex flex-col md:flex-row bg-white rounded-2xl overflow-hidden shadow-[0_8px_40px_rgb(0,0,0,0.08)] border border-gray-100 z-0 relative">
-            
             {/* List side */}
             <div className="w-full md:w-1/3 lg:w-[400px] h-[400px] md:h-full overflow-y-auto border-r border-gray-100 p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {mapLocations.map((loc, i) => (
@@ -512,42 +429,111 @@ const RetailPharmacies = () => {
 
       {/* Why Choose Us Section */}
       <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-32">
-        <div className="bg-medical-teal/[0.03] rounded-[40px] p-10 md:p-16 lg:p-24 border border-medical-teal/10">
+        <div className="bg-medical-teal/[0.03] rounded-[40px] p-8 md:p-14 lg:p-20 border border-medical-teal/10">
           <div className="text-center mb-16">
             <FadeIn>
-              <h2 className="text-3xl lg:text-5xl mb-6 text-charcoal">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medical-teal/10 text-medical-teal text-xs font-bold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3.5 h-3.5" /> Patient-First Care
+              </div>
+              <h2 className="text-3xl lg:text-5xl mb-5 text-charcoal font-bold">
                 Why Choose Us
               </h2>
-              <p className="text-charcoal/60 text-lg max-w-2xl mx-auto font-light">
-                We are dedicated to providing the highest standard of
-                pharmaceutical care and wellness products to our community.
+              <p className="text-charcoal/65 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                Combining prompt healthcare delivery, genuine medications, and certified pharmacist expertise to care for you and your family.
               </p>
             </FadeIn>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, i) => {
               const Icon = feature.icon;
               return (
                 <FadeIn
                   key={i}
-                  delay={0.1 * i}
-                  className="bg-white rounded-[24px] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] transition-all"
+                  delay={0.08 * i}
+                  className="bg-white rounded-[24px] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] hover:-translate-y-1 transition-all flex flex-col justify-between border border-gray-100 group"
                 >
-                  <div className="w-14 h-14 bg-medical-teal/10 rounded-2xl flex items-center justify-center mb-6">
-                    <Icon className="w-6 h-6 text-medical-teal" />
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="w-14 h-14 bg-medical-teal/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <Icon className="w-6 h-6 text-medical-teal" />
+                      </div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-medical-teal bg-medical-teal/10 px-3 py-1 rounded-full">
+                        {feature.badge}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-charcoal group-hover:text-medical-teal transition-colors">
+                      {feature.title}
+                    </h3>
+                    <p className="text-charcoal/70 font-light leading-relaxed text-sm">
+                      {feature.description}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold mb-4 text-charcoal">
-                    {feature.title}
-                  </h3>
-                  <p className="text-charcoal/70 font-light leading-relaxed">
-                    {feature.description}
-                  </p>
                 </FadeIn>
               );
             })}
           </div>
         </div>
+      </section>
+
+      {/* PureMed Conversion Banner (Final CTA) */}
+      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-20">
+        <FadeIn delay={0.15}>
+          <div className="relative rounded-[36px] overflow-hidden bg-gradient-to-r from-medical-blue via-medical-teal to-[#12d287] p-10 md:p-16 text-white shadow-2xl">
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/10 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur text-white text-xs font-semibold mb-6">
+                <Zap className="w-3.5 h-3.5 text-white" />
+                <span>Need Medicines Now? Order Online in Minutes</span>
+              </div>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-5 text-white leading-tight">
+                Get Your Prescriptions & Healthcare Products Delivered Fast
+              </h2>
+              
+              <p className="text-white/95 text-base md:text-lg font-light leading-relaxed mb-8 max-w-2xl">
+                Skip the lines. Browse thousands of authentic medicines, clinical supplements, and personal care products on <span className="font-semibold text-white underline decoration-white/40">puremed.ae</span> with fast delivery straight to your doorstep across the UAE.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://puremed.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-white text-medical-blue font-bold px-9 py-4 rounded-full text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <span>Order Now on puremed.ae</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                
+                <a
+                  href="tel:+97167428119"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-7 py-4 rounded-full text-sm transition-all duration-300"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Call Pharmacy Directly</span>
+                </a>
+              </div>
+
+              {/* Trust Badges */}
+              <div className="mt-10 pt-8 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-white/90">
+                <div className="flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-white" />
+                  <span>25–45 Min Express Delivery</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-white" />
+                  <span>100% Genuine & MOH Approved</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <HeartHandshake className="w-4 h-4 text-white" />
+                  <span>Certified Pharmacist Support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
       </section>
     </main>
   );

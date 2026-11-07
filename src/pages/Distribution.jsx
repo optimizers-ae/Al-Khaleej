@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Building2, CheckCircle2, TrendingUp, Globe2 } from "lucide-react";
+import { Building2, CheckCircle2, TrendingUp, Globe2, ShoppingBag, ExternalLink, ArrowRight } from "lucide-react";
 import heroMapImg from "../assets/images/uae_distribution_map.jpg";
 import logisticsImg from "../assets/images/pharma_logistics.jpg";
 
@@ -279,6 +279,50 @@ const Distribution = () => {
             <LogoSlider logos={customers} altPrefix="Customer" />
           </FadeIn>
         </div>
+      </section>
+
+      {/* PureMed CTA Section */}
+      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-12 mb-8">
+        <FadeIn>
+          <div className="relative rounded-[36px] overflow-hidden bg-gradient-to-r from-medical-blue via-medical-teal to-[#12d287] p-10 md:p-16 text-white shadow-2xl">
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/10 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur text-white text-xs font-semibold mb-6">
+                <ShoppingBag className="w-3.5 h-3.5 text-white" />
+                <span>Shop Distributed Brands</span>
+              </div>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-5 text-white leading-tight">
+                Order Authentic Products from Our Distributed Brands Online
+              </h2>
+              
+              <p className="text-white/95 text-base md:text-lg font-light leading-relaxed mb-8 max-w-2xl">
+                Looking for individual or wholesale products from our trusted partner brands like UBiK, Pure Cure, and Vox Dei Labs? Access our full portfolio available for instant delivery across the UAE at <span className="font-semibold underline decoration-white/40">puremed.ae</span>.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://puremed.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-white text-medical-blue font-bold px-9 py-4 rounded-full text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <span>Shop Distributed Brands on puremed.ae</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-7 py-4 rounded-full text-sm transition-all duration-300"
+                >
+                  <span>Wholesale Inquiries</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
       </section>
     </main>
   );

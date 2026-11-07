@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { Check, ArrowRight, RotateCcw, Sparkles, ExternalLink, Package } from "lucide-react";
+import { Check, ArrowRight, RotateCcw, Sparkles, ExternalLink, Package, ShoppingBag, Truck } from "lucide-react";
 
 // Brand Logos
 import logoUbik from "../assets/brands/ubik.png";
@@ -30,11 +30,11 @@ import imgLipzlite from "../assets/products/ubik_lipzlite.png";
 import imgAloePure from "../assets/products/aloe_soup.png";
 import imgIfitago from "../assets/products/ifitago_ubik.png";
 import imgMultiPure from "../assets/products/multi.png";
-import imgNalite from "../assets/products/nalite_ubik.jfif";
+import imgNalite from "../assets/products/nalite_ubik.png";
 import imgOsteoPure from "../assets/products/osteo-pure-tablets.png";
-import imgKoziPure from "../assets/products/pure_soap.jfif";
+import imgKoziPure from "../assets/products/pure_soap.png";
 import imgPureB from "../assets/products/purecure.png";
-import imgVitaminC from "../assets/products/vitaminCUbik.jfif";
+import imgVitaminC from "../assets/products/vitaminCUbik.png";
 import imgYourgain from "../assets/products/yourgain_ubik.png";
 import imgTricholys from "../assets/products/tricholys_ubik.png";
 
@@ -136,7 +136,7 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "Ifitago Beauty Soap",
+    name: "Liftage collagen shots ",
     img: imgIfitago,
     category: "UBiK",
     desc: "UBiK beauty cleanser for daily skin care and a fresh, even-looking complexion",
@@ -150,7 +150,7 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "Nalite Cream",
+    name: "A2 lite cream",
     img: imgNalite,
     category: "UBiK",
     desc: "Skin lightening cream for a brighter, more even skin tone",
@@ -178,7 +178,7 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "Epikrine+ Vitamin C Serum",
+    name: "Epishine serum",
     img: imgVitaminC,
     category: "UBiK",
     desc: "Vitamin C serum to brighten dull skin and support a radiant, even-toned complexion",
@@ -205,8 +205,6 @@ const products = [
   { name: "Pure Fert", img: imgPureFert, category: "Pure Cure", desc: "Advanced fertility & antioxidant support complex (60 tablets)", link: "https://puremed.ae/product/pure-cure-pure-fert-tablets-60-tablets/" },
   { name: "Pure Iron", img: imgPureIron, category: "Pure Cure", desc: "Gentle, non-constipating essential iron & red blood cell support (30 tablets)", link: "https://puremed.ae/product/pure-cure-pure-iron-tablets-30-tablets/" },
   { name: "Pure Omega D3", img: imgPureOmegaD3, category: "Pure Cure", desc: "Pure Omega-3 fatty acids enriched with Vitamin D3 (30 softgels)", link: "https://puremed.ae/product/pure-cure-pure-omega-d3-softgel-capsules-30-softgels/" },
-  { name: "Osteo Pure", img: imgOcalD3, category: "Pure Cure", desc: "Bone density & joint strengthening calcium formula (30 tablets)", link: "https://puremed.ae/product/pure-cure-osteo-pure-tablets-30-tablets/" },
-  { name: "Multi Pure", img: imgPureBiotin, category: "Pure Cure", desc: "Complete daily multivitamin & vitality blend (30 tablets)", link: "https://puremed.ae/product/pure-cure-multi-pure-tablets-30-tablets/" },
   { name: "Pure B Syrup", img: imgPureD3Drop, category: "Pure Cure", desc: "Vitamin B-complex liquid tonic for energy & nerve health (200 ml)", link: "https://puremed.ae/product/pure-cure-pure-b-syrup-200-ml/" },
 
   // Vox Dei Labs Range
@@ -427,6 +425,65 @@ const Products = () => {
             </motion.div>
           )}
         </AnimatePresence>
+      </section>
+      {/* PureMed Online Store CTA Banner */}
+      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-20 mb-8">
+        <FadeIn delay={0.15}>
+          <div className="relative rounded-[36px] overflow-hidden bg-gradient-to-r from-medical-blue via-medical-teal to-[#12d287] p-10 md:p-16 text-white shadow-2xl">
+            <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-white/10 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur text-white text-xs font-semibold mb-6">
+                <ShoppingBag className="w-3.5 h-3.5 text-white" />
+                <span>Official Online Pharmacy Store</span>
+              </div>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-5 text-white leading-tight">
+                Shop Our Complete Healthcare & Wellness Catalogue Online
+              </h2>
+              
+              <p className="text-white/95 text-base md:text-lg font-light leading-relaxed mb-8 max-w-2xl">
+                Looking to order directly? PureMed is our certified online pharmacy platform. Explore thousands of genuine pharmaceutical medicines, clinical dermatology ranges (UBiK, Pure Cure, Vox Dei), and health supplements with express UAE delivery.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://puremed.ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-white text-medical-blue font-bold px-9 py-4 rounded-full text-sm hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <span>Visit puremed.ae Online Store</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-7 py-4 rounded-full text-sm transition-all duration-300"
+                >
+                  <span>Inquire for Bulk Orders</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              {/* Trust highlights */}
+              <div className="mt-10 pt-8 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-white/90">
+                <div className="flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-white" />
+                  <span>Express UAE Doorstep Delivery</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-white" />
+                  <span>100% Genuine Certified Products</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-white" />
+                  <span>Exclusive Partner Brand Lines</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
       </section>
     </main>
   );
