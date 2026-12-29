@@ -1,8 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, ChevronLeft, ChevronRight, Sparkles  } from "lucide-react";
-import { Store, ShieldCheck, Pill, HeartHandshake, Zap, BadgeCheck } from "lucide-react";
+import { ArrowRight, MapPin, ChevronLeft, ChevronRight, Globe2, Building2, ShieldCheck, Pill, Store, TrendingUp } from "lucide-react";
 
 import heroPharmacyImg from "../assets/images/hero_pharmacy.png";
 import heroPharmacyMobileImg from "../assets/images/hero-pharmacy-mobile.webp";
@@ -14,12 +13,11 @@ import wholesaleImg from "../assets/images/pharma_wholesale_vector.jpg";
 import logisticsImg from "../assets/images/pharma_logistics.jpg";
 import uaeMapImg from "../assets/images/simple_uae_map.jpg";
 
-import imgHyaluGel from "../assets/products/ubik_hyalugel.png";
-import imgZBlock from "../assets/products/ubik_z_block.png";
-import imgSebonia from "../assets/products/ubik_sebonia.png";
-import imgHydraSun from "../assets/products/ubik_hydrasun.png";
-import imgLipzlite from "../assets/products/ubik_lipzlite.png";
-import imgPureOmegaD3 from "../assets/products/pure_omega_d3.png";
+import imgHyaluGel from "../assets/products/hyalugel.webp";
+import imgZBlock from "../assets/products/z_block_sunscreen.webp";
+import imgSebonia from "../assets/products/sebonia_serum.webp";
+import imgHydraSun from "../assets/products/hydrasun_sunscreen.webp";
+import imgLipzlite from "../assets/products/lipzlite_cream.webp";
 import imgPureBiotin from "../assets/products/pure_biotin.png";
 import imgVoxC from "../assets/products/voxrol-c.png";
 import imgVoxrolD3 from "../assets/products/voxrol-d3.png";
@@ -66,7 +64,6 @@ const featuredProducts = [
   { name: "Sebonia Serum 20ml", brand: "UBiK", category: "Skincare", img: imgSebonia, desc: "Niacinamide Zinc Blemish Treatment" },
   { name: "HydraSun SPF 30", brand: "UBiK", category: "Sun Protection", img: imgHydraSun, desc: "Moisturising Sunscreen Cream 50g" },
   { name: "Lipzlite Cream 15g", brand: "UBiK", category: "Lip Care", img: imgLipzlite, desc: "Paraben-Free Lip Lightening Formula" },
-  { name: "Pure Omega D3", brand: "Pure Cure", category: "Supplements", img: imgPureOmegaD3, desc: "Cardiovascular & Brain Health Softgels" },
   // { name: "Pregna Pure", brand: "Pure Cure", category: "Maternal Care", img: imgPregnaPure, desc: "Complete Maternal Nutritional Support" },
   { name: "Pure Biotin", brand: "Pure Cure", category: "Beauty & Wellness", img: imgPureBiotin, desc: "Hair, Skin & Nail Formula" },
   { name: "Vox C Chewable", brand: "Vox Dei Labs", category: "Immunity", img: imgVoxC, desc: "Vitamin C + Zinc + Vitamin D3" },
@@ -76,12 +73,12 @@ const featuredProducts = [
 
 // prettier-ignore
 const features = [
-  { icon: Zap, badge: "Express Delivery", title: "Ultra-Fast Delivery", description: "When health can't wait, enjoy rapid 25–45 minute delivery across Ajman and express doorstep delivery throughout the UAE via puremed.ae." },
-  { icon: ShieldCheck, badge: "100% Genuine", title: "MOH-Approved Genuine Medicines", description: "Every medication, supplement, and skincare item is directly sourced from licensed pharmaceutical manufacturers with strict temperature-controlled storage." },
-  { icon: HeartHandshake, badge: "Expert Care", title: "Licensed Pharmacists on Call", description: "Get personalized dosage advice, prescription verification, and friendly health consultations directly from our qualified in-store and online pharmacists." },
-  { icon: Pill, badge: "Full Range", title: "Comprehensive Health & Skincare", description: "From daily prescription treatments and pediatric formulas to exclusive clinical dermatology ranges including UBiK, Pure Cure, and Vox Dei." },
-  { icon: Store, badge: "Convenient", title: "Convenient Neighborhood Branches", description: "Strategically located pharmacies across Ajman with 24/7 service at key branches, dedicated parking, and easy click-and-collect options." },
-  { icon: BadgeCheck, badge: "Trusted Value", title: "Transparent & Affordable Pricing", description: "Honest pricing, regular wellness promotions, and a patient-first ethos that treats your family's health with the care and empathy it deserves." },
+  { icon: Globe2, badge: "All 7 Emirates", title: "Nationwide UAE Distribution", description: "A robust, temperature-controlled supply chain delivering pharmaceuticals, supplements, and medical instruments reliably across every Emirate." },
+  { icon: Building2, badge: "19+ Gov. Entities", title: "Trusted by Hospitals & Clinics", description: "Serving 500+ healthcare customers and 19+ government institutions with over 26 years of proven reliability since our founding in 1997." },
+  { icon: ShieldCheck, badge: "MOH Compliant", title: "Assured Quality & Cold-Chain", description: "Direct sourcing from licensed pharmaceutical manufacturers with strict regulatory compliance and temperature-monitored warehousing." },
+  { icon: Pill, badge: "Diverse Portfolio", title: "Leading Healthcare & Derma Brands", description: "A comprehensive portfolio spanning prescription medicines, surgical supplies, and exclusive clinical ranges including UBiK, Pure Cure, and Vox Dei Labs." },
+  { icon: Store, badge: "Wholesale & Retail", title: "Integrated Healthcare Network", description: "Combining large-scale B2B pharmaceutical distribution with our own retail pharmacy network to serve both institutions and communities." },
+  { icon: TrendingUp, badge: "Partner Growth", title: "Strategic Marketing & Support", description: "Dedicated regulatory registration, market-entry expertise, and hands-on partner support to help global healthcare brands succeed in the UAE." },
 ];
 
 export default function Home() {
@@ -180,7 +177,7 @@ export default function Home() {
               },
               {
                 title: "Dietary Supplements",
-                sub: "Clinically formulated daily vitamins, omegas & minerals including Pure Cure range",
+                sub: "Clinically formulated daily vitamins & minerals including Pure Cure range",
                 img: catSupplementsImg,
                 link: "/products",
               },
@@ -293,7 +290,7 @@ export default function Home() {
             <FadeIn>
               <Eyebrow text="Product Portfolio" />
               <h2 className="text-4xl lg:text-5xl capitalize">
-                Featured Formulations
+                Featured Products
               </h2>
             </FadeIn>
 
@@ -357,51 +354,80 @@ export default function Home() {
         </div>
       </section>
 
-        {/* Why Choose Us Section */}
-      <section className="max-w-[1440px] mx-auto px-4 lg:px-12 mt-32">
-        <div className="bg-medical-teal/[0.03] rounded-[40px] p-8 md:p-14 lg:p-20 border border-medical-teal/10">
-          <div className="text-center mb-16">
-            <FadeIn>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medical-teal/10 text-medical-teal text-xs font-bold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5" /> Patient-First Care
-              </div>
-              <h2 className="text-3xl lg:text-5xl mb-5 text-charcoal font-bold">
-                Why Choose Us
-              </h2>
-              <p className="text-charcoal/65 text-lg max-w-2xl mx-auto font-light leading-relaxed">
-                Combining prompt healthcare delivery, genuine medications, and certified pharmacist expertise to care for you and your family.
-              </p>
-            </FadeIn>
-          </div>
+      {/* Why Choose Us Section */}
+      <section className="bg-white w-full py-20 lg:py-28">
+        <div className="max-w-[1440px] mx-auto px-4 lg:px-12">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+            {/* Left Sticky Editorial Column */}
+            <div className="lg:w-5/12 lg:sticky lg:top-28">
+              <FadeIn>
+                <Eyebrow text="Trusted Since 1997" />
+                <h2 className="text-4xl lg:text-5xl capitalize mb-5 leading-[1.1] text-charcoal">
+                  Why Choose Al Khaleej
+                </h2>
+                <p className="text-charcoal/70 text-base lg:text-lg font-light leading-relaxed mb-8">
+                  Over 26 years of pharmaceutical distribution excellence, regulatory integrity, and integrated healthcare solutions across all seven Emirates.
+                </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, i) => {
-              const Icon = feature.icon;
-              return (
-                <FadeIn
-                  key={i}
-                  delay={0.08 * i}
-                  className="bg-white rounded-[24px] p-8 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_12px_40px_rgb(0,0,0,0.06)] hover:-translate-y-1 transition-all flex flex-col justify-between border border-gray-100 group"
+                {/* Corporate Proof Card */}
+                <div className="rounded-3xl bg-gradient-to-br from-medical-blue to-medical-teal p-7 text-white shadow-xl mb-8">
+                  <div className="grid grid-cols-3 gap-4 divide-x divide-white/20 text-center">
+                    <div>
+                      <p className="text-2xl lg:text-3xl font-bold font-display text-white">26+</p>
+                      <p className="text-[11px] uppercase tracking-wider text-white/75 mt-1">Years in UAE</p>
+                    </div>
+                    <div className="pl-2">
+                      <p className="text-2xl lg:text-3xl font-bold font-display text-white">500+</p>
+                      <p className="text-[11px] uppercase tracking-wider text-white/75 mt-1">Partners</p>
+                    </div>
+                    <div className="pl-2">
+                      <p className="text-2xl lg:text-3xl font-bold font-display text-white">19+</p>
+                      <p className="text-[11px] uppercase tracking-wider text-white/75 mt-1">Gov. Entities</p>
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  to="/about"
+                  className="inline-flex items-center text-medical-blue font-semibold hover:text-medical-teal transition-colors group"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-14 h-14 bg-medical-teal/10 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <Icon className="w-6 h-6 text-medical-teal" />
+                  <span>Discover our story &amp; legacy</span>
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </FadeIn>
+            </div>
+
+            {/* Right Feature Grid */}
+            <div className="lg:w-7/12 grid sm:grid-cols-2 gap-5">
+              {features.map((feature, i) => {
+                const Icon = feature.icon;
+                return (
+                  <FadeIn
+                    key={i}
+                    delay={0.06 * i}
+                    className="group relative bg-off-white/70 hover:bg-white rounded-2xl p-7 border border-gray-100 hover:border-medical-teal/30 hover:shadow-[0_12px_32px_rgb(0,0,0,0.06)] transition-all duration-300"
+                  >
+                    <div className="flex items-start justify-between mb-5">
+                      <div className="w-12 h-12 rounded-xl bg-white shadow-sm border border-gray-100 flex items-center justify-center text-medical-blue group-hover:bg-medical-blue group-hover:text-white transition-colors duration-300">
+                        <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-medical-teal bg-medical-teal/10 px-3 py-1 rounded-full">
-                        {feature.badge}
+                      <span className="font-display text-2xl font-bold text-charcoal/15 group-hover:text-medical-teal/40 transition-colors">
+                        0{i + 1}
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold mb-3 text-charcoal group-hover:text-medical-teal transition-colors">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-medical-teal mb-1.5">
+                      {feature.badge}
+                    </p>
+                    <h3 className="text-xl font-bold text-charcoal mb-2.5 group-hover:text-medical-blue transition-colors">
                       {feature.title}
                     </h3>
-                    <p className="text-charcoal/70 font-light leading-relaxed text-sm">
+                    <p className="text-sm text-charcoal/65 font-light leading-relaxed">
                       {feature.description}
                     </p>
-                  </div>
-                </FadeIn>
-              );
-            })}
+                  </FadeIn>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

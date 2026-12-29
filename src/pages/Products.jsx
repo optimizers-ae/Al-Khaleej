@@ -14,29 +14,45 @@ import imgPureBiotin from "../assets/products/pure_biotin.png";
 import imgPureD3Drop from "../assets/products/pure_d3_drop.png";
 import imgPureFert from "../assets/products/pure_fert.png";
 import imgPureIron from "../assets/products/pure_iron.png";
-import imgPureOmegaD3 from "../assets/products/pure_omega_d3.png";
 import imgVoxrolD3 from "../assets/products/voxrol-d3.png";
 import imgVoxC from "../assets/products/voxrol-c.png";
 import imgOcalD3 from "../assets/products/ocal-d3.png";
 import imgVoxB from "../assets/products/vox-b.png";
 import imgUroCran from "../assets/products/uro_cran.png";
 import imgLactoVox from "../assets/products/lacto_vox.png";
-import imgHyaluGel from "../assets/products/ubik_hyalugel.png";
-import imgZBlock from "../assets/products/ubik_z_block.png";
-import imgSebonia from "../assets/products/ubik_sebonia.png";
-import imgHydraSun from "../assets/products/ubik_hydrasun.png";
-import imgLipzlite from "../assets/products/ubik_lipzlite.png";
+import imgHyaluGel from "../assets/products/hyalugel.webp";
+import imgZBlock from "../assets/products/z_block_sunscreen.webp";
+import imgSebonia from "../assets/products/sebonia_serum.webp";
+import imgHydraSun from "../assets/products/hydrasun_sunscreen.webp";
+import imgLipzlite from "../assets/products/lipzlite_cream.webp";
 
 import imgAloePure from "../assets/products/aloe_soup.png";
-import imgIfitago from "../assets/products/ifitago_ubik.png";
+import imgLiftage from "../assets/products/liftage_collagen_shot.webp";
 import imgMultiPure from "../assets/products/multi.png";
-import imgNalite from "../assets/products/nalite_ubik.png";
+import imgA2Lite from "../assets/products/a2_lite_cream.webp";
 import imgOsteoPure from "../assets/products/osteo-pure-tablets.png";
-import imgKoziPure from "../assets/products/pure_soap.png";
+import imgKoziPure from "../assets/products/kozi_pure_soap.webp";
 import imgPureB from "../assets/products/purecure.png";
-import imgVitaminC from "../assets/products/vitaminCUbik.png";
-import imgYourgain from "../assets/products/yourgain_ubik.png";
-import imgTricholys from "../assets/products/tricholys_ubik.png";
+import imgEpishinePlus from "../assets/products/epishine_plus_serum.webp";
+import imgYorgain from "../assets/products/yorgain_pro_hair.webp";
+import imgTricholys from "../assets/products/tricholys_serum.webp";
+
+// New UBiK Products
+import img360Block from "../assets/products/360_block_sunscreen.webp";
+import imgAcSheer from "../assets/products/ac_sheer_sunscreen.webp";
+import imgAczee from "../assets/products/aczee_azelaic_serum.webp";
+import imgBbLite from "../assets/products/bb_lite_cream.webp";
+import imgEpishineFaceWash from "../assets/products/epishine_face_wash.webp";
+import imgFytocera from "../assets/products/fytocera_cream.webp";
+import imgHyaluSerum from "../assets/products/hyalu_serum.webp";
+import imgInstafil from "../assets/products/instafil_gel.webp";
+import imgOlebestOil from "../assets/products/olebest_baby_massage_oil.webp";
+import imgOlebestShampoo from "../assets/products/olebest_baby_shampoo.webp";
+import imgSaliglyPeeling from "../assets/products/saligly_peeling_solution.webp";
+import imgSaliglyPads from "../assets/products/saligly_resurfacing_pads.webp";
+import imgSebollic from "../assets/products/sebollic_serum.webp";
+import imgSelenextWash from "../assets/products/selenext_wash.webp";
+import imgTrioliteTx from "../assets/products/triolite_tx_serum.webp";
 
 const FadeIn = ({ children, delay = 0, direction = "up", className = "" }) => {
   const ref = useRef(null);
@@ -136,10 +152,10 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "Liftage collagen shots ",
-    img: imgIfitago,
+    name: "Liftage Collagen Shots",
+    img: imgLiftage,
     category: "UBiK",
-    desc: "UBiK beauty cleanser for daily skin care and a fresh, even-looking complexion",
+    desc: "Daily collagen beauty shot (12 × 50ml) with 5000mg marine collagen, hyaluronic acid & coenzyme Q10 — no added sugar",
     link: "https://puremed.ae"
   },
   {
@@ -150,10 +166,10 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "A2 lite cream",
-    img: imgNalite,
+    name: "A2 Lite Cream",
+    img: imgA2Lite,
     category: "UBiK",
-    desc: "Skin lightening cream for a brighter, more even skin tone",
+    desc: "Skin lightening & brightening cream (20g) with Alpha Arbutin, Tyrostat & Belides — hydroquinone & steroid free",
     link: "https://puremed.ae"
   },
   {
@@ -178,17 +194,17 @@ const products = [
     link: "https://puremed.ae"
   },
   {
-    name: "Epishine serum",
-    img: imgVitaminC,
+    name: "Epishine+ Serum",
+    img: imgEpishinePlus,
     category: "UBiK",
-    desc: "Vitamin C serum to brighten dull skin and support a radiant, even-toned complexion",
+    desc: "Vitamin C 15% + Superox-CT AF & Glutathione antioxidant serum (30ml) for radiant, even-toned skin",
     link: "https://puremed.ae"
   },
   {
-    name: "Yourgain Pro-Hair",
-    img: imgYourgain,
+    name: "Yorgain Pro-Hair",
+    img: imgYorgain,
     category: "UBiK",
-    desc: "Advanced nutrition formula with plant protein for hair health and growth support",
+    desc: "100% plant-based protein powder (400g) with biotin, zinc, iron & all 9 essential amino acids for hair health",
     link: "https://puremed.ae"
   },
   {
@@ -198,13 +214,117 @@ const products = [
     desc: "Intensive grey hair serum (30ml) — helps reverse greying and regain natural hair colour",
     link: "https://puremed.ae"
   },
+  {
+    name: "360° Block Sunscreen Gel",
+    img: img360Block,
+    category: "UBiK",
+    desc: "Broad-spectrum sunscreen gel (50g) — SPF 50+, PA+++, blue light, UVA/UVB, IR & pollution protection, water resistant",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "AC Sheer Invisible Sunscreen Gel",
+    img: imgAcSheer,
+    category: "UBiK",
+    desc: "Transparent SPF 50+ PA+++ sunscreen gel (50g) — non-oily, no white cast, ultra-matte velvety finish for all skin types",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Aczee 10% Azelaic Acid Serum",
+    img: imgAczee,
+    category: "UBiK",
+    desc: "10% Azelaic Acid Serum (30ml) with Resveratrol, Ferulic Acid & Scleria — controls oil, soothes acne-prone skin & fades scars",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "BB Lite Cream",
+    img: imgBbLite,
+    category: "UBiK",
+    desc: "All-in-one skin whitening & anti-aging cream (50ml) — SPF 25 PA++ broad spectrum UVA/UVB, moisturizing & concealing",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Epishine Face Wash",
+    img: imgEpishineFaceWash,
+    category: "UBiK",
+    desc: "Advanced skin brightening face wash (70ml) — gentle daily cleanser for all skin types",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Fytocera Moisturizing Cream",
+    img: imgFytocera,
+    category: "UBiK",
+    desc: "Skin barrier moisturizing cream (50g) with 3:1:1 Ceramides, Cholesterol & Fatty Acids — non-comedogenic, steroid-free",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Hyalu Serum",
+    img: imgHyaluSerum,
+    category: "UBiK",
+    desc: "Multi-molecular weight Hyaluronic Acid serum (30ml) — deep hydration & natural hyaluronic acid booster",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Insta-fil Gel",
+    img: imgInstafil,
+    category: "UBiK",
+    desc: "Age-defying instant wrinkle filler gel (15g) with Soft Focus Technology — conceals & treats fine lines",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "OLEBEST Baby Massage Oil",
+    img: imgOlebestOil,
+    category: "UBiK",
+    desc: "Gentle baby massage oil (100ml) enriched with natural oils — nourishes & moisturizes, mineral oil free",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "OLEBEST Baby Shampoo",
+    img: imgOlebestShampoo,
+    category: "UBiK",
+    desc: "Tears-free baby shampoo (100ml) with balanced pH — gentle cleansing, paraben, SLS & SLES free",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Saligly Peeling Solution",
+    img: imgSaliglyPeeling,
+    category: "UBiK",
+    desc: "Deep-level exfoliating peeling solution (30ml) with 30% AHA, 2% BHA & 5% Fruit AHA (Lime Pearl)",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Saligly Resurfacing Pads",
+    img: imgSaliglyPads,
+    category: "UBiK",
+    desc: "Complexion resurfacing pads (60 N Pads) — cleanses, renews & refines skin anytime, anywhere without water",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Sebollic Salicylic Acid Serum",
+    img: imgSebollic,
+    category: "UBiK",
+    desc: "Encapsulated Salicylic Acid serum (20ml) enriched with Niacinamide & Canadian Willowherb — targets active acne",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Selenext Wash",
+    img: imgSelenextWash,
+    category: "UBiK",
+    desc: "2-in-1 antifungal therapy wash (120ml) for skin & scalp with 1% Selenium Sulfide microbeads & Tea Tree Oil",
+    link: "https://puremed.ae"
+  },
+  {
+    name: "Triolite TX Serum",
+    img: imgTrioliteTx,
+    category: "UBiK",
+    desc: "Tranexamic Acid serum (30ml) with SpecWhite TA, Nona Peptide, Kojic Acid & Alpha Arbutin — fades discoloration",
+    link: "https://puremed.ae"
+  },
 
   // Pure Cure Range
   { name: "Pure Biotin", img: imgPureBiotin, category: "Pure Cure", desc: "High-potency hair, skin & nail structural support (30 tablets)", link: "https://puremed.ae/product/pure-cure-pure-biotin-tablets-30-tablets/" },
   { name: "Pure D3 Drop", img: imgPureD3Drop, category: "Pure Cure", desc: "Essential Vitamin D3 liquid drops for rapid absorption (30 ml)", link: "https://puremed.ae/product/pure-cure-pure-d3-drops-30-ml/" },
   { name: "Pure Fert", img: imgPureFert, category: "Pure Cure", desc: "Advanced fertility & antioxidant support complex (60 tablets)", link: "https://puremed.ae/product/pure-cure-pure-fert-tablets-60-tablets/" },
   { name: "Pure Iron", img: imgPureIron, category: "Pure Cure", desc: "Gentle, non-constipating essential iron & red blood cell support (30 tablets)", link: "https://puremed.ae/product/pure-cure-pure-iron-tablets-30-tablets/" },
-  { name: "Pure Omega D3", img: imgPureOmegaD3, category: "Pure Cure", desc: "Pure Omega-3 fatty acids enriched with Vitamin D3 (30 softgels)", link: "https://puremed.ae/product/pure-cure-pure-omega-d3-softgel-capsules-30-softgels/" },
   { name: "Pure B Syrup", img: imgPureD3Drop, category: "Pure Cure", desc: "Vitamin B-complex liquid tonic for energy & nerve health (200 ml)", link: "https://puremed.ae/product/pure-cure-pure-b-syrup-200-ml/" },
 
   // Vox Dei Labs Range

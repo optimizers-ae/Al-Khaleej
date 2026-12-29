@@ -117,7 +117,7 @@ const pharmacies = [
     mobile: "+971 56 484 1909",
   },
   {
-    name: "Al Ittehad Pharmacy",
+    name: "Dar Al Shifa (Br. 2)",
     address: "Al Owan, Al Nakhil 1, Ajman",
     phone: "+971 6 742 8119",
     mobile: "+971 50 246 1727",
@@ -162,7 +162,7 @@ const mapLocations = [
     hours: "8:30 AM - 11:30 PM"
   },
   {
-    name: "Al Ittehad Pharmacy",
+    name: "Dar Al Shifa (Br. 2)",
     address: "Al Owan - Al Nakhil 1, Ajman, UAE",
     url: "https://maps.app.goo.gl/81Uuz8smvCgiEAcY8?g_st=iwb",
     coords: [25.41544745531094, 55.44390004298807],
